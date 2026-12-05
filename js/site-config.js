@@ -28,7 +28,7 @@ const SITE = {
   profile: {
     name: "雨宮 眠夢",
     nickname: "ねむ",                       // 呼び名。不要なら "" にすると表示されません
-    title: "風まかせに何でも作る人",         // ★肩書き(仮)
+    title: "いっぱい挑戦人間",         // ★肩書き(仮)
     bio: [                                  // ★自己紹介(仮)。1行ごとに段落が分かれます
       "配信や小説、モデリング、作曲など、作ることなら幅広くやっています。",
       "ここは、活動している場所をまとめたページです。気になるところから見てみてください。",
@@ -56,13 +56,13 @@ const SITE = {
         items: [
           {   // ★仮の内容。動画のURLに差し替えるとサムネが出ます
             media: "youtube",
-            title: "最新の動画のタイトル",
-            url: "https://www.youtube.com/watch?v=動画ID",
-            note: "一言メモ(いらなければ消してOK)",
+            title: "もしものがたり / Tani Yuuki【弾き語り】",
+            url: "https://youtu.be/iSNPqMiL0KM?si=KfyHflUgVx1mc3bX",
+            note: "",
           },
           {   // ★仮の内容
             media: "note",
-            title: "最新の小説のタイトル",
+            title: "短編集 〜小さな物語たち〜",
             url: "https://note.com/_nemurunemu/m/m9ba9b7ff8f9c",
             // image: "assets/novel-cover.png",
           },
@@ -98,7 +98,7 @@ const SITE = {
         url: "https://www.youtube.com/@nemurunemu_nemu",                 // ★チャンネルのURLに
         button: "YouTubeを開く",
         player: {
-          video: "https://www.youtube.com/watch?v=XX4w0L6Ts_w",                                      // ★自己紹介動画のURLまたはID。空なら表示されません
+          video: "https://youtu.be/cwYObqEO0qA",                                      // ★自己紹介動画のURLまたはID。空なら表示されません
           title: "自己紹介動画",
         },
       },
