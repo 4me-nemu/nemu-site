@@ -40,7 +40,7 @@ const SITE = {
   // ・取れなかったときは、そのカードに書いた内容のまま表示されます
   autoLatest: {
     enabled: true,
-    channelId: "",          // ★YouTubeのチャンネルID(UC で始まる24文字)を書くと動きます
+    channelId: "UCyvqZUstCxI7gWvQP22Nnrg",          // ★YouTubeのチャンネルID(UC で始まる24文字)を書くと動きます
     includeShorts: false,   // true にすると、ショート動画も対象になります
   },
 
@@ -68,7 +68,7 @@ const SITE = {
     },
     headerAlt: "雨宮 眠夢のヘッダー画像",    // ヘッダー画像の説明文(読み上げ用)
     social: [                                // 名前の下に出る小さなボタン。不要なら [] にします
-      { label: "Twitterをフォロー", url: "https://twitter.com/_nemurunemunemu" },
+      { label: "Xをフォロー", url: "https://twitter.com/_nemurunemunemu" },
     ],
   },
 
@@ -93,7 +93,7 @@ const SITE = {
           },
           {   // ★仮の内容
             media: "note",
-            title: "最新の小説のタイトル",
+            title: "短編集～小さな物語たち～",
             url: "https://note.com/_nemurunemu/m/m9ba9b7ff8f9c",
             // image: "assets/novel-cover.png",
           },
@@ -129,7 +129,7 @@ const SITE = {
         url: "https://www.youtube.com/@nemurunemu_nemu",
         button: "YouTubeを開く",
         player: {
-          video: "https://www.youtube.com/watch?v=XX4w0L6Ts_w",   // 自己紹介動画のURLまたはID。空なら表示されません
+          video: "https://youtu.be/cwYObqEO0qA?si=X4C9-psbvqgXWS2W",   // 自己紹介動画のURLまたはID。空なら表示されません
           title: "自己紹介動画",
         },
       },
@@ -151,7 +151,7 @@ const SITE = {
       },
       {
         id: "twitter",
-        name: "Twitter",
+        name: "X(Twitter)",
         color: "#1D9BF0",
         size: "small",
         description: "活動の宣伝と、配信開始のお知らせを投稿しています。",
