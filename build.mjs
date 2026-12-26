@@ -182,7 +182,8 @@ function renderFeaturedCard(item) {
     ? `<img src="${esc(thumb)}" alt="" loading="lazy" decoding="async" width="320" height="180">`
     : "";
 
-  return `<a class="item" ${linkAttrs(item.url)}>
+  const auto = item.auto === "youtube-latest" ? " data-auto-latest" : "";
+  return `<a class="item" ${linkAttrs(item.url)}${auto}>
 <div class="item__thumb" style="--c:${esc(media.color)}"><span class="item__tile">${esc(media.name)}</span>${image}</div>
 <div class="item__body"><span class="badge"><span class="badge__dot" style="background:${esc(media.color)}"></span>${esc(media.name)}</span>
 <p class="item__title">${esc(item.title)}</p>${item.note ? `<p class="item__note">${esc(item.note)}</p>` : ""}</div>

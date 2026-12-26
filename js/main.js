@@ -52,6 +52,50 @@
     selectTab(0);
   }
 
+  /* ---------- 最新の動画を自動で入れる(YouTube) ---------- */
+
+  // auto: "youtube-latest" をつけたカードを、上から順に、新しい動画に入れ替えます。
+  // 取れなかったときは何もしないので、カードは設定ファイルに書いた内容のままです。
+  const autoCards = Array.from(document.querySelectorAll("[data-auto-latest]"));
+  if (autoCards.length > 0 && window.location.protocol.startsWith("http")) {
+    fetch("/api/latest")
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error("failed"))))
+      .then(({ videos }) => {
+        autoCards.forEach((card, i) => {
+          const video = videos[i];
+          if (!video) return;
+
+          card.href = video.url;
+          card.querySelector(".item__title").textContent = video.title;
+
+          // サムネイル
+          const thumb = card.querySelector(".item__thumb");
+          const oldImage = thumb.querySelector("img");
+          if (oldImage) oldImage.remove();
+          const image = document.createElement("img");
+          image.src = `https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`;
+          image.alt = "";
+          image.width = 320;
+          image.height = 180;
+          image.addEventListener("error", () => image.remove(), { once: true });
+          thumb.append(image);
+
+          // 公開日
+          const date = new Date(video.published);
+          if (!Number.isNaN(date.getTime())) {
+            let note = card.querySelector(".item__note");
+            if (!note) {
+              note = document.createElement("p");
+              note.className = "item__note";
+              card.querySelector(".item__body").append(note);
+            }
+            note.textContent = `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`;
+          }
+        });
+      })
+      .catch(() => {});
+  }
+
   /* ---------- 自己紹介動画: 押したときに、はじめて動画を読み込む ---------- */
 
   document.querySelectorAll(".player__start").forEach((link) => {

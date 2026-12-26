@@ -35,6 +35,15 @@ const SITE = {
     showAfter: 140,  // 何px スクロールしたら出すか。0 なら最初から表示
   },
 
+  // YouTubeの最新の動画を、ページを開いたときに自動で取ってくる設定
+  // ・featured の中で auto: "youtube-latest" をつけたカードが、最新の動画に入れ替わります
+  // ・取れなかったときは、そのカードに書いた内容のまま表示されます
+  autoLatest: {
+    enabled: true,
+    channelId: "",          // ★YouTubeのチャンネルID(UC で始まる24文字)を書くと動きます
+    includeShorts: false,   // true にすると、ショート動画も対象になります
+  },
+
   /* ---------- 自己紹介 ---------- */
   profile: {
     name: "雨宮 眠夢",
@@ -76,11 +85,11 @@ const SITE = {
         id: "latest",
         label: "最新",
         items: [
-          {   // ★仮の内容。動画のURLに差し替えるとサムネが出ます
+          {   // YouTubeの最新の動画が自動で入ります(取れなかったときは、この内容のまま表示されます)
             media: "youtube",
-            title: "最新の動画のタイトル",
-            url: "https://www.youtube.com/watch?v=動画ID",
-            note: "一言メモ(いらなければ消してOK)",
+            auto: "youtube-latest",
+            title: "YouTubeの最新の動画",
+            url: "https://www.youtube.com/@nemurunemu_nemu/videos",
           },
           {   // ★仮の内容
             media: "note",
@@ -173,3 +182,6 @@ const SITE = {
     name: "雨宮 眠夢",   // 「© 年 名前」の形で表示されます(年は公開のたびに更新されます)
   },
 };
+
+// 自動で最新の動画を取ってくる関数(api/latest.js)が、この設定を読めるようにしています。触らなくて大丈夫です。
+if (typeof module !== "undefined") module.exports = SITE;
