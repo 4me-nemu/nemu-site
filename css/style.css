@@ -201,6 +201,76 @@ button.pill {
 .has-header-image .profile { margin-top: 28px; }
 .has-header-image .profile__icon { border-color: var(--sky); }
 
+/* ---------- 自己紹介の右上の、小さなシェアのマーク ---------- */
+
+.share-pop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 5;
+}
+
+.share-pop__button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--sky-line);
+  border-radius: 50%;
+  background: var(--paper);
+  list-style: none;
+  cursor: pointer;
+}
+
+.share-pop__button::-webkit-details-marker { display: none; }
+.share-pop__button:hover { border-color: var(--sky); }
+
+.share-pop[open] .share-pop__button {
+  border-color: var(--sky);
+  background: var(--sky-pale);
+}
+
+.share-pop__menu {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: max-content;
+  min-width: 180px;
+  padding: 6px;
+  border: 1.5px solid var(--sky-line);
+  border-radius: 16px;
+  background: var(--paper);
+  text-align: left;
+}
+
+.share-pop__item {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  line-height: 44px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.share-pop__item:hover { background: var(--sky-pale); }
+
+.share-pop__status {
+  padding: 0 14px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.share-pop__status:not(:empty) { padding-bottom: 6px; }
+
 /* ---------- 見出し ---------- */
 
 .section-title {
@@ -240,8 +310,7 @@ button.pill {
 }
 
 /* JavaScriptが動くときだけ出す部品 */
-.js-only { display: none; }
-.js .js-only { display: block; }
+html:not(.js) .js-only { display: none !important; }
 
 .tab {
   min-height: 44px;

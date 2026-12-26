@@ -129,6 +129,28 @@ function renderHero() {
   };
 }
 
+/* ---------- シェア(上のマークと、下の欄で共通) ---------- */
+
+// 「Twitterでポスト」のリンク。JavaScriptが無くても使えます。
+function tweetUrl() {
+  return `https://twitter.com/intent/tweet?text=${encodeURIComponent(share.text)}&url=${encodeURIComponent(site.url || "")}`;
+}
+
+// 自己紹介の右上に置く、小さなシェアのマーク。押すとメニューが開きます(<details> なので、JavaScriptが無くても開きます)
+function renderSharePopover() {
+  if (!share.enabled) return "";
+  const icon = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>`;
+  return `<details class="share-pop" data-share-root data-text="${esc(share.text)}">
+<summary class="share-pop__button" aria-label="${esc(share.title)}">${icon}</summary>
+<div class="share-pop__menu">
+<a class="share-pop__item" href="${esc(tweetUrl())}" target="_blank" rel="noopener">Twitterでポスト</a>
+<button type="button" class="share-pop__item js-only" data-share="copy">リンクをコピー</button>
+<button type="button" class="share-pop__item js-only" data-share="native" hidden>共有する</button>
+<p class="share-pop__status" data-share-status role="status" aria-live="polite"></p>
+</div>
+</details>`;
+}
+
 /* ---------- 自己紹介 ---------- */
 
 function renderProfile() {
@@ -141,6 +163,7 @@ function renderProfile() {
       : "";
 
   return `<section class="profile" id="profile" aria-label="自己紹介">
+  ${renderSharePopover()}
   <img class="profile__icon" src="${esc(profile.icon)}" alt="${esc(profile.name)}のアイコン" width="112" height="112" decoding="async">
   <h1 class="profile__name">${esc(profile.name)}</h1>
   ${profile.nickname ? `<p class="profile__nickname">呼び名は「${esc(profile.nickname)}」</p>` : ""}
@@ -245,18 +268,16 @@ function renderMedia() {
 
 function renderShare() {
   if (!share.enabled) return "";
-  const pageUrl = site.url || "";
-  const tweet = `https://twitter.com/intent/tweet?text=${encodeURIComponent(share.text)}&url=${encodeURIComponent(pageUrl)}`;
 
-  // 「Twitterでポスト」は、JavaScriptが無くても使えるリンク。残りの2つはJavaScriptが動くときだけ出ます。
-  return `<section class="share" id="share" aria-labelledby="share-title" data-text="${esc(share.text)}">
+  // 「Twitterでポスト」は、JavaScriptが無くても使えるリンク。残りはJavaScriptが動くときだけ出ます。
+  return `<section class="share" id="share" aria-labelledby="share-title" data-share-root data-text="${esc(share.text)}">
 <h2 class="section-title" id="share-title">${esc(share.title)}</h2>
 <ul class="share__buttons">
-<li><a class="pill" href="${esc(tweet)}" target="_blank" rel="noopener">Twitterでポスト</a></li>
-<li class="js-only" id="share-native-item" hidden><button type="button" class="pill" id="share-native">共有する</button></li>
-<li class="js-only"><button type="button" class="pill" id="share-copy">リンクをコピー</button></li>
+<li><a class="pill" href="${esc(tweetUrl())}" target="_blank" rel="noopener">Twitterでポスト</a></li>
+<li class="js-only" hidden><button type="button" class="pill" data-share="native">共有する</button></li>
+<li class="js-only"><button type="button" class="pill" data-share="copy">リンクをコピー</button></li>
 </ul>
-<p class="share__status" id="share-status" role="status" aria-live="polite"></p>
+<p class="share__status" data-share-status role="status" aria-live="polite"></p>
 </section>`;
 }
 

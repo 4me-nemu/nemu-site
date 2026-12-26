@@ -102,14 +102,14 @@
     update();
   }
 
-  /* ---------- シェア: 共有する / リンクをコピー ---------- */
+  /* ---------- シェア: 共有する / リンクをコピー(上のマークと、下の欄の両方) ---------- */
 
-  const share = document.getElementById("share");
-  if (share) {
-    const canonical = document.querySelector('link[rel="canonical"]');
-    const url = canonical ? canonical.href : window.location.href;
-    const text = share.dataset.text || document.title;
-    const status = document.getElementById("share-status");
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const pageUrl = canonical ? canonical.href : window.location.href;
+
+  document.querySelectorAll("[data-share-root]").forEach((root) => {
+    const text = root.dataset.text || document.title;
+    const status = root.querySelector("[data-share-status]");
 
     // 結果を少しのあいだ表示します
     const say = (message) => {
@@ -120,19 +120,41 @@
     };
 
     // スマホなどの「共有」画面を呼び出せるときだけ、「共有する」ボタンを出します
-    if (navigator.share) {
-      document.getElementById("share-native-item").hidden = false;
-      document.getElementById("share-native").addEventListener("click", () => {
-        navigator.share({ title: document.title, text, url }).catch(() => {});
+    root.querySelectorAll('[data-share="native"]').forEach((button) => {
+      if (!navigator.share) return;
+      button.hidden = false;
+      const item = button.closest("li");
+      if (item) item.hidden = false;
+      button.addEventListener("click", () => {
+        navigator.share({ title: document.title, text, url: pageUrl }).catch(() => {});
       });
-    }
-
-    document.getElementById("share-copy").addEventListener("click", () => {
-      if (!navigator.clipboard) return say("コピーできませんでした");
-      navigator.clipboard.writeText(url).then(
-        () => say("リンクをコピーしました"),
-        () => say("コピーできませんでした")
-      );
     });
-  }
+
+    root.querySelectorAll('[data-share="copy"]').forEach((button) => {
+      button.addEventListener("click", () => {
+        if (!navigator.clipboard) return say("コピーできませんでした");
+        navigator.clipboard.writeText(pageUrl).then(
+          () => say("リンクをコピーしました"),
+          () => say("コピーできませんでした")
+        );
+      });
+    });
+  });
+
+  /* ---------- 上のシェアのメニュー: 外を押す・Escで閉じる ---------- */
+
+  const popovers = Array.from(document.querySelectorAll(".share-pop"));
+  document.addEventListener("click", (event) => {
+    popovers.forEach((pop) => {
+      if (pop.open && !pop.contains(event.target)) pop.open = false;
+    });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    popovers.forEach((pop) => {
+      if (!pop.open) return;
+      pop.open = false;
+      pop.querySelector("summary").focus();
+    });
+  });
 })();
