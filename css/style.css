@@ -51,6 +51,8 @@ body {
 }
 
 h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+picture { display: block; }
 ul { list-style: none; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -186,6 +188,13 @@ a { color: inherit; }
   text-decoration: none;
 }
 
+button.pill {
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+}
+
 .pill:hover { background: var(--sky-pale); }
 
 /* ヘッダー画像があるときは、アイコンを画像に重ねず、すぐ下に置きます */
@@ -206,10 +215,33 @@ a { color: inherit; }
 /* ---------- 最新とおすすめ ---------- */
 
 .tabs {
-  display: flex;
+  display: none;
   gap: 8px;
   margin-bottom: 16px;
 }
+
+.js .tabs { display: flex; }
+
+.tabpanel + .tabpanel { margin-top: 24px; }
+
+.tabpanel__title {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+/* タブがあるときは、見出しは読み上げ用にして、画面では隠します */
+.js .tabpanel__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* JavaScriptが動くときだけ出す部品 */
+.js-only { display: none; }
+.js .js-only { display: block; }
 
 .tab {
   min-height: 44px;
@@ -367,6 +399,7 @@ a { color: inherit; }
 }
 
 .player__start {
+  text-decoration: none;
   position: absolute;
   inset: 0;
   display: block;
@@ -479,6 +512,23 @@ a { color: inherit; }
   background: var(--sky-pale);
   font-size: 0.85rem;
   font-weight: 700;
+}
+
+/* ---------- シェア ---------- */
+
+.share { margin-top: 48px; }
+
+.share__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.share__status {
+  min-height: 1.8em;
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
 }
 
 /* ---------- ページ下部 ---------- */

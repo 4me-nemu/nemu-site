@@ -2,9 +2,20 @@
    サイトの中身は、このファイルだけ書き換えればOKです。
    「★」がついている所は、仮の内容です。自分のものに差し替えてください。
    文字は "ダブルクォーテーション" で囲み、行の最後のカンマ( , )は消さないでください。
+   書き換えて GitHub に push すると、Vercel が自動でHTMLを作り直して公開します。
    ================================================================== */
 
 const SITE = {
+
+  /* ---------- サイト全体(共有したときの表示) ---------- */
+  site: {
+    url: "https://nemu-site.vercel.app/",        // 公開しているURL。末尾の / まで書きます
+    title: "雨宮 眠夢(ねむ) | 活動まとめ",         // ブラウザのタブや、共有したときのタイトル
+    description: "雨宮 眠夢(ねむ)の活動をまとめたページです。配信や小説、楽曲などへのリンクがあります。",
+    ogImage: "assets/ogp.jpg",                     // 共有したときに出る画像(1200×630)。差し替えるときは、ファイル名も変えてください(古い画像が残りにくくなります)
+    ogImageAlt: "雨宮 眠夢のプレビュー画像",
+    twitterHandle: "_nemurunemunemu",              // 共有したときに、このアカウントが紐づきます。不要なら "" にします
+  },
 
   /* ---------- 全体の設定 ---------- */
   theme: {
@@ -16,9 +27,9 @@ const SITE = {
   options: {
     // true: リンクを新しいタブで開く / false: 同じタブで開く
     openInNewTab: true,
-    },
+  },
 
-      // 画面の右上についてくるカザグルマ(スクロールに合わせて回ります)
+  // 画面の右上についてくるカザグルマ(スクロールに合わせて回り、触ってもくるっと回ります)
   followPinwheel: {
     enabled: true,   // false にすると表示されません
     showAfter: 140,  // 何px スクロールしたら出すか。0 なら最初から表示
@@ -28,16 +39,27 @@ const SITE = {
   profile: {
     name: "雨宮 眠夢",
     nickname: "ねむ",                       // 呼び名。不要なら "" にすると表示されません
-    title: "いっぱい挑戦人間",         // ★肩書き(仮)
+    title: "風まかせに何でも作る人",         // ★肩書き(仮)
     bio: [                                  // ★自己紹介(仮)。1行ごとに段落が分かれます
       "配信や小説、モデリング、作曲など、作ることなら幅広くやっています。",
       "ここは、活動している場所をまとめたページです。気になるところから見てみてください。",
     ],
-    icon: "assets/NEMU_icon.png",                // ★アイコン画像(仮)。assets に画像を入れて、ここを書き換え
-    headerImage: "assets/NEMU_header.png",    // ヘッダー画像。空なら水色の背景とカザグルマが出ます
-    headerAlt: "雨宮 眠夢のヘッダー画像",      // ヘッダー画像の説明文(読み上げ用)
+    icon: "assets/NEMU_icon.png",           // アイコン画像。224×224px くらいの大きさにすると軽くなります
+    // ヘッダー画像。画面の幅に合わせて、軽い版(WebP)が自動で選ばれます。
+    // 1枚だけの画像で使うときは、headerImage: "assets/画像.png", と書けます。空("")なら水色の背景になります。
+    headerImage: {
+      src: "assets/NEMU_header_1500.jpg",   // WebPに対応していない古いブラウザ用
+      sources: [
+        { src: "assets/NEMU_header_750.webp", width: 750 },
+        { src: "assets/NEMU_header_1000.webp", width: 1000 },
+        { src: "assets/NEMU_header_1500.webp", width: 1500 },
+      ],
+      width: 1500,
+      height: 500,
+    },
+    headerAlt: "雨宮 眠夢のヘッダー画像",    // ヘッダー画像の説明文(読み上げ用)
     social: [                                // 名前の下に出る小さなボタン。不要なら [] にします
-      { label: "Twitterをフォロー", url: "https://twitter.com/_nemurunemunemu" },  // ★自分のURLに
+      { label: "Twitterをフォロー", url: "https://twitter.com/_nemurunemunemu" },
     ],
   },
 
@@ -56,13 +78,13 @@ const SITE = {
         items: [
           {   // ★仮の内容。動画のURLに差し替えるとサムネが出ます
             media: "youtube",
-            title: "もしものがたり / Tani Yuuki【弾き語り】",
-            url: "https://youtu.be/iSNPqMiL0KM?si=KfyHflUgVx1mc3bX",
-            note: "",
+            title: "最新の動画のタイトル",
+            url: "https://www.youtube.com/watch?v=動画ID",
+            note: "一言メモ(いらなければ消してOK)",
           },
           {   // ★仮の内容
             media: "note",
-            title: "短編集 〜小さな物語たち〜",
+            title: "最新の小説のタイトル",
             url: "https://note.com/_nemurunemu/m/m9ba9b7ff8f9c",
             // image: "assets/novel-cover.png",
           },
@@ -95,10 +117,10 @@ const SITE = {
         color: "#E8483F",
         size: "large",
         description: "配信や楽曲を投稿しています。",
-        url: "https://www.youtube.com/@nemurunemu_nemu",                 // ★チャンネルのURLに
+        url: "https://www.youtube.com/@nemurunemu_nemu",
         button: "YouTubeを開く",
         player: {
-          video: "https://youtu.be/cwYObqEO0qA",                                      // ★自己紹介動画のURLまたはID。空なら表示されません
+          video: "https://www.youtube.com/watch?v=XX4w0L6Ts_w",   // 自己紹介動画のURLまたはID。空なら表示されません
           title: "自己紹介動画",
         },
       },
@@ -108,7 +130,7 @@ const SITE = {
         color: "#41C9B4",
         size: "normal",
         description: "小説を投稿しています。",
-        url: "https://note.com/_nemurunemu",                         // ★自分のURLに
+        url: "https://note.com/_nemurunemu",
       },
       {
         id: "twitch",
@@ -116,7 +138,7 @@ const SITE = {
         color: "#9146FF",
         size: "small",
         description: "サブの配信先です。",
-        url: "https://www.twitch.tv/nemurunemu_",                    // ★自分のURLに
+        url: "https://www.twitch.tv/nemurunemu_",
       },
       {
         id: "twitter",
@@ -124,7 +146,7 @@ const SITE = {
         color: "#1D9BF0",
         size: "small",
         description: "活動の宣伝と、配信開始のお知らせを投稿しています。",
-        url: "https://twitter.com/_nemurunemunemu",                      // ★自分のURLに
+        url: "https://twitter.com/_nemurunemunemu",
       },
 
       // 媒体が増えたら、ここに足してください(例)。先頭の // を外すと有効になります。
@@ -139,8 +161,15 @@ const SITE = {
     ],
   },
 
+  /* ---------- シェア ---------- */
+  share: {
+    enabled: true,                              // false にするとシェアの欄が出ません
+    title: "このページをシェア",
+    text: "雨宮 眠夢(ねむ)の活動まとめ",         // 「Twitterでポスト」で、投稿に入る文章
+  },
+
   /* ---------- ページ下部 ---------- */
   footer: {
-    name: "雨宮 眠夢",   // 「© 年 名前」の形で表示されます(年は自動)
+    name: "雨宮 眠夢",   // 「© 年 名前」の形で表示されます(年は公開のたびに更新されます)
   },
 };
