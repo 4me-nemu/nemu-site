@@ -153,8 +153,7 @@
   const copyTimers = new WeakMap();
 
   // コピーの結果を、約2秒だけ見せて元に戻します
-  // ・文字つきのボタン: ボタンの文字が変わります
-  // ・アイコンだけのボタン: アイコンがチェックに変わり、吹き出しが出ます
+  // ・文字つきのボタン: ボタンの文字が変わり、アイコンがチェックに変わります
   function showCopyResult(button, status, ok) {
     const message = ok ? "コピーしました！" : "コピーできませんでした";
     const label = button.querySelector("[data-label]");
@@ -211,6 +210,23 @@
           () => showCopyResult(button, status, false)
         );
       });
+    });
+  });
+
+  /* ---------- 上のシェアのメニュー: 外を押す・Escで閉じる ---------- */
+
+  const popovers = Array.from(document.querySelectorAll(".share-pop"));
+  document.addEventListener("click", (event) => {
+    popovers.forEach((pop) => {
+      if (pop.open && !pop.contains(event.target)) pop.open = false;
+    });
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    popovers.forEach((pop) => {
+      if (!pop.open) return;
+      pop.open = false;
+      pop.querySelector("summary").focus();
     });
   });
 })();

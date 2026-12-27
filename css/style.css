@@ -209,63 +209,76 @@ button.pill {
 .has-header-image .profile { margin-top: 28px; }
 .has-header-image .profile__icon { border-color: var(--sky); }
 
-/* ---------- 自己紹介の右上の、アイコンだけのシェアボタン(縦に並べます) ---------- */
+/* ---------- 自己紹介の右上の、アイコンだけのシェアボタン ---------- */
 
-.share-rail {
+.share-pop {
   position: absolute;
   top: 0;
   right: 0;
   z-index: 5;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
 }
 
-.icon-button {
-  position: relative;
+.share-pop__button {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
+  width: 44px;
+  height: 44px;
   border: 2px solid var(--sky-line);
   border-radius: 50%;
   background: var(--paper);
+  list-style: none;
+  cursor: pointer;
+}
+
+.share-pop__button::-webkit-details-marker { display: none; }
+.share-pop__button:hover { border-color: var(--sky); }
+.share-pop__button svg { width: 20px; height: 20px; }
+
+.share-pop[open] .share-pop__button {
+  border-color: var(--sky);
+  background: var(--sky-pale);
+}
+
+.share-pop__menu {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: max-content;
+  min-width: 190px;
+  padding: 6px;
+  border: 1.5px solid var(--sky-line);
+  border-radius: 16px;
+  background: var(--paper);
+  text-align: left;
+}
+
+.share-pop__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
   color: inherit;
   font: inherit;
+  font-weight: 700;
+  text-align: left;
   text-decoration: none;
   cursor: pointer;
 }
 
-.icon-button:hover { border-color: var(--sky); background: var(--sky-pale); }
-.icon-button svg { width: 18px; height: 18px; }
-
-/* 「X」のロゴは、少しだけ小さく見せます */
-.icon-button svg[viewBox="0 0 16 16"] { width: 16px; height: 16px; }
+.share-pop__item:hover { background: var(--sky-pale); }
+.share-pop__item[data-state="copied"] { background: var(--sky-pale); }
+.share-pop__item svg { flex: none; width: 18px; height: 18px; }
+.share-pop__item svg[viewBox="0 0 16 16"] { width: 16px; height: 16px; }
 
 /* コピーしたあと、約2秒だけチェックに切り替わります */
 .icon-check { display: none; }
 [data-state="copied"] .icon-copy { display: none; }
 [data-state="copied"] .icon-check { display: block; }
-.icon-button[data-state="copied"] { border-color: var(--sky); background: var(--sky); }
-
-/* アイコンだけのボタンの、結果の吹き出し */
-.icon-button[data-state]::after {
-  content: attr(data-message);
-  position: absolute;
-  top: 50%;
-  right: calc(100% + 8px);
-  transform: translateY(-50%);
-  padding: 2px 10px;
-  border-radius: 8px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  line-height: 1.6;
-  white-space: nowrap;
-  pointer-events: none;
-}
 
 /* 読み上げ用(画面には出さない) */
 .sr-only {

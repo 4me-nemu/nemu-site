@@ -151,15 +151,19 @@ const ICON = {
 
 const LABEL = { post: "Xでポスト", copy: "URLをコピー", native: "その他で共有" };
 
-// 自己紹介の右上に縦に並ぶ、アイコンだけの小さなボタン。名前は aria-label と title に入れています。
-function renderShareRail() {
+// 自己紹介の右上に置く、アイコンだけの1つのボタン。押すとメニューが開きます(<details> なので、JavaScriptが無くても開きます)。
+// ボタンの名前は aria-label と title に入れています。
+function renderSharePopover() {
   if (!share.enabled) return "";
-  return `<div class="share-rail" role="group" aria-label="${esc(share.title)}" data-share-root data-text="${esc(share.text)}">
-<a class="icon-button" href="${esc(tweetUrl())}" target="_blank" rel="noopener" aria-label="${LABEL.post}" title="${LABEL.post}">${ICON.x}</a>
-<button type="button" class="icon-button js-only" data-share="copy" aria-label="${LABEL.copy}" title="${LABEL.copy}">${ICON.copy}${ICON.check}</button>
-<button type="button" class="icon-button js-only" data-share="native" aria-label="${LABEL.native}" title="${LABEL.native}" hidden>${ICON.share}</button>
+  return `<details class="share-pop" data-share-root data-text="${esc(share.text)}">
+<summary class="share-pop__button" aria-label="${esc(share.title)}" title="${esc(share.title)}">${ICON.share}</summary>
+<div class="share-pop__menu">
+<a class="share-pop__item" href="${esc(tweetUrl())}" target="_blank" rel="noopener">${ICON.x}<span>${LABEL.post}</span></a>
+<button type="button" class="share-pop__item js-only" data-share="copy">${ICON.copy}${ICON.check}<span data-label>${LABEL.copy}</span></button>
+<button type="button" class="share-pop__item js-only" data-share="native" hidden>${ICON.share}<span>${LABEL.native}</span></button>
 <p class="sr-only" data-share-status role="status" aria-live="polite"></p>
-</div>`;
+</div>
+</details>`;
 }
 
 /* ---------- 自己紹介 ---------- */
@@ -179,7 +183,7 @@ function renderProfile() {
       : "";
 
   return `<section class="profile" id="profile" aria-label="自己紹介">
-  ${renderShareRail()}
+  ${renderSharePopover()}
   <img class="profile__icon" src="${esc(profile.icon)}" alt="${esc(profile.name)}のアイコン" width="112" height="112" decoding="async">
   <h1 class="profile__name">${esc(profile.name)}</h1>
   ${profile.nickname ? `<p class="profile__nickname">呼び名は「${esc(profile.nickname)}」</p>` : ""}
