@@ -67,7 +67,7 @@ const SITE = {
       height: 500,
     },
     headerAlt: "雨宮 眠夢のヘッダー画像",    // ヘッダー画像の説明文(読み上げ用)
-    introLabel: "自己紹介を見る",             // 名前の下の、自己紹介動画(YouTubeの player.video)へ飛ぶボタンの文字。不要なら "" にします
+    introLabel: "自己紹介を見る",              // 名前の下の、自己紹介動画(YouTubeの player.video)へ飛ぶボタンの文字。不要なら "" にします
     social: [                                // 名前の下に出るボタン。不要なら [] にします
       { label: "Xをフォロー", url: "https://twitter.com/_nemurunemunemu" },
     ],
@@ -118,7 +118,6 @@ const SITE = {
   // ・上にあるものほど、ページの上に表示されます
   // ・size は "large"(大きい) / "normal"(ふつう) / "small"(小さい) から選びます
   // ・color は、最新・おすすめのカードの目印の色です
-  // ・button は、カードのボタンの文字です。書かなければ、ふつう・小さいカードは「開く」になります
   media: {
     title: "活動している場所",
     list: [
@@ -141,7 +140,7 @@ const SITE = {
         color: "#41C9B4",
         size: "normal",
         description: "小説を投稿しています。",
-        button: "記事を読む",
+        button: "記事を読む",                              // 右側のボタンの文字。書かなければ「開く」になります
         url: "https://note.com/_nemurunemu",
       },
       {
@@ -170,7 +169,6 @@ const SITE = {
       //   color: "#FC4D50",
       //   size: "normal",
       //   description: "モデリングしたものを販売しています。",
-      //   button: "ショップを見る",
       //   url: "https://booth.pm/",
       // },
     ],
