@@ -186,7 +186,7 @@ function renderProfile() {
   ${renderSharePopover()}
   <img class="profile__icon" src="${esc(profile.icon)}" alt="${esc(profile.name)}のアイコン" width="112" height="112" decoding="async">
   <h1 class="profile__name">${esc(profile.name)}</h1>
-  ${profile.nickname ? `<p class="profile__nickname">呼び名は「${esc(profile.nickname)}」</p>` : ""}
+  ${profile.nickname ? `<p class="profile__nickname">${esc(profile.nickname)}</p>` : ""}
   ${profile.title ? `<p class="profile__title">${esc(profile.title)}</p>` : ""}
   <div class="profile__bio">${(profile.bio || []).map((line) => `<p>${esc(line)}</p>`).join("")}</div>
   ${social}
