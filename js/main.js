@@ -146,24 +146,53 @@
     update();
   }
 
-  /* ---------- シェア: 共有する / リンクをコピー(上のマークと、下の欄の両方) ---------- */
+  /* ---------- シェア: その他で共有 / URLをコピー(上のボタンと、下の欄の両方) ---------- */
 
   const canonical = document.querySelector('link[rel="canonical"]');
   const pageUrl = canonical ? canonical.href : window.location.href;
+  const copyTimers = new WeakMap();
+
+  // コピーの結果を、約2秒だけ見せて元に戻します
+  // ・文字つきのボタン: ボタンの文字が変わります
+  // ・アイコンだけのボタン: アイコンがチェックに変わり、吹き出しが出ます
+  function showCopyResult(button, status, ok) {
+    const message = ok ? "コピーしました！" : "コピーできませんでした";
+    const label = button.querySelector("[data-label]");
+    if (button.dataset.original === undefined) {
+      button.dataset.original = label ? label.textContent : button.getAttribute("aria-label");
+    }
+    const original = button.dataset.original;
+
+    button.dataset.state = ok ? "copied" : "failed";
+    button.dataset.message = message;
+    if (label) label.textContent = message;
+    else {
+      button.title = message;
+      button.setAttribute("aria-label", message);
+    }
+    status.textContent = message;
+
+    window.clearTimeout(copyTimers.get(button));
+    copyTimers.set(
+      button,
+      window.setTimeout(() => {
+        delete button.dataset.state;
+        delete button.dataset.message;
+        if (label) label.textContent = original;
+        else {
+          button.title = original;
+          button.setAttribute("aria-label", original);
+        }
+        status.textContent = "";
+      }, 2000)
+    );
+  }
 
   document.querySelectorAll("[data-share-root]").forEach((root) => {
     const text = root.dataset.text || document.title;
     const status = root.querySelector("[data-share-status]");
 
-    // 結果を少しのあいだ表示します
-    const say = (message) => {
-      status.textContent = message;
-      window.setTimeout(() => {
-        if (status.textContent === message) status.textContent = "";
-      }, 3000);
-    };
-
-    // スマホなどの「共有」画面を呼び出せるときだけ、「共有する」ボタンを出します
+    // スマホなどの「共有」画面を呼び出せるときだけ、「その他で共有」を出します
     root.querySelectorAll('[data-share="native"]').forEach((button) => {
       if (!navigator.share) return;
       button.hidden = false;
@@ -176,29 +205,12 @@
 
     root.querySelectorAll('[data-share="copy"]').forEach((button) => {
       button.addEventListener("click", () => {
-        if (!navigator.clipboard) return say("コピーできませんでした");
+        if (!navigator.clipboard) return showCopyResult(button, status, false);
         navigator.clipboard.writeText(pageUrl).then(
-          () => say("リンクをコピーしました"),
-          () => say("コピーできませんでした")
+          () => showCopyResult(button, status, true),
+          () => showCopyResult(button, status, false)
         );
       });
-    });
-  });
-
-  /* ---------- 上のシェアのメニュー: 外を押す・Escで閉じる ---------- */
-
-  const popovers = Array.from(document.querySelectorAll(".share-pop"));
-  document.addEventListener("click", (event) => {
-    popovers.forEach((pop) => {
-      if (pop.open && !pop.contains(event.target)) pop.open = false;
-    });
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    popovers.forEach((pop) => {
-      if (!pop.open) return;
-      pop.open = false;
-      pop.querySelector("summary").focus();
     });
   });
 })();

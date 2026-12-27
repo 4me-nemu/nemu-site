@@ -129,41 +129,57 @@ function renderHero() {
   };
 }
 
-/* ---------- シェア(上のマークと、下の欄で共通) ---------- */
+/* ---------- シェア(上のボタンと、下の欄で共通) ---------- */
 
-// 「Twitterでポスト」のリンク。JavaScriptが無くても使えます。
+// 「Xでポスト」のリンク。JavaScriptが無くても使えます。
 function tweetUrl() {
-  return `https://twitter.com/intent/tweet?text=${encodeURIComponent(share.text)}&url=${encodeURIComponent(site.url || "")}`;
+  return `https://x.com/intent/post?text=${encodeURIComponent(share.text)}&url=${encodeURIComponent(site.url || "")}`;
 }
 
-// 自己紹介の右上に置く、小さなシェアのマーク。押すとメニューが開きます(<details> なので、JavaScriptが無くても開きます)
-function renderSharePopover() {
+// アイコン(currentColor なので、文字と同じ色になります)
+const svg = (inner, attrs = `viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`) =>
+  `<svg ${attrs} aria-hidden="true">${inner}</svg>`;
+const ICON = {
+  x: svg(
+    `<path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/>`,
+    `viewBox="0 0 16 16" fill="currentColor"`
+  ),
+  copy: svg(`<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>`).replace("<svg ", `<svg class="icon-copy" `),
+  check: svg(`<path d="M20 6 9 17l-5-5"/>`).replace("<svg ", `<svg class="icon-check" `),
+  share: svg(`<path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>`),
+};
+
+const LABEL = { post: "Xでポスト", copy: "URLをコピー", native: "その他で共有" };
+
+// 自己紹介の右上に縦に並ぶ、アイコンだけの小さなボタン。名前は aria-label と title に入れています。
+function renderShareRail() {
   if (!share.enabled) return "";
-  const icon = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>`;
-  return `<details class="share-pop" data-share-root data-text="${esc(share.text)}">
-<summary class="share-pop__button" aria-label="${esc(share.title)}">${icon}</summary>
-<div class="share-pop__menu">
-<a class="share-pop__item" href="${esc(tweetUrl())}" target="_blank" rel="noopener">Twitterでポスト</a>
-<button type="button" class="share-pop__item js-only" data-share="copy">リンクをコピー</button>
-<button type="button" class="share-pop__item js-only" data-share="native" hidden>共有する</button>
-<p class="share-pop__status" data-share-status role="status" aria-live="polite"></p>
-</div>
-</details>`;
+  return `<div class="share-rail" role="group" aria-label="${esc(share.title)}" data-share-root data-text="${esc(share.text)}">
+<a class="icon-button" href="${esc(tweetUrl())}" target="_blank" rel="noopener" aria-label="${LABEL.post}" title="${LABEL.post}">${ICON.x}</a>
+<button type="button" class="icon-button js-only" data-share="copy" aria-label="${LABEL.copy}" title="${LABEL.copy}">${ICON.copy}${ICON.check}</button>
+<button type="button" class="icon-button js-only" data-share="native" aria-label="${LABEL.native}" title="${LABEL.native}" hidden>${ICON.share}</button>
+<p class="sr-only" data-share-status role="status" aria-live="polite"></p>
+</div>`;
 }
 
 /* ---------- 自己紹介 ---------- */
 
 function renderProfile() {
   checkLocalFile(profile.icon, "アイコン画像");
+  // 名前の下のボタン: 設定の social に、自己紹介動画のボタンを足します
+  const introId = SITE.media.list.map((m) => m.player && getYouTubeId(m.player.video)).find(Boolean);
+  const introLabel = profile.introLabel === undefined ? "自己紹介を見る" : profile.introLabel;
+  const buttons = [...(profile.social || [])];
+  if (introId && introLabel) buttons.push({ label: introLabel, url: `https://www.youtube.com/watch?v=${introId}` });
   const social =
-    profile.social && profile.social.length > 0
-      ? `<ul class="profile__social">${profile.social
-          .map((s) => `<li><a class="pill" ${linkAttrs(s.url)}>${esc(s.label)}</a></li>`)
+    buttons.length > 0
+      ? `<ul class="profile__social">${buttons
+          .map((b) => `<li><a class="pill" ${linkAttrs(b.url)}>${esc(b.label)}</a></li>`)
           .join("")}</ul>`
       : "";
 
   return `<section class="profile" id="profile" aria-label="自己紹介">
-  ${renderSharePopover()}
+  ${renderShareRail()}
   <img class="profile__icon" src="${esc(profile.icon)}" alt="${esc(profile.name)}のアイコン" width="112" height="112" decoding="async">
   <h1 class="profile__name">${esc(profile.name)}</h1>
   ${profile.nickname ? `<p class="profile__nickname">呼び名は「${esc(profile.nickname)}」</p>` : ""}
@@ -254,7 +270,7 @@ ${m.player ? renderPlayer(m.player) : ""}
   return `<article class="media-card media-card--${esc(size)}" style="${style}">
 <div class="media-card__text"><h3 class="media-card__name">${dot}<a class="media-card__link" ${linkAttrs(m.url)}>${esc(m.name)}</a></h3>
 <p class="media-card__desc">${esc(m.description)}</p></div>
-<span class="media-card__go" aria-hidden="true">開く</span>
+<span class="media-card__go" aria-hidden="true">${esc(m.button || "開く")}</span>
 </article>`;
 }
 
@@ -270,15 +286,15 @@ function renderMedia() {
 function renderShare() {
   if (!share.enabled) return "";
 
-  // 「Twitterでポスト」は、JavaScriptが無くても使えるリンク。残りはJavaScriptが動くときだけ出ます。
+  // 「Xでポスト」は、JavaScriptが無くても使えるリンク。残りはJavaScriptが動くときだけ出ます。
   return `<section class="share" id="share" aria-labelledby="share-title" data-share-root data-text="${esc(share.text)}">
 <h2 class="section-title" id="share-title">${esc(share.title)}</h2>
 <ul class="share__buttons">
-<li><a class="pill" href="${esc(tweetUrl())}" target="_blank" rel="noopener">Twitterでポスト</a></li>
-<li class="js-only" hidden><button type="button" class="pill" data-share="native">共有する</button></li>
-<li class="js-only"><button type="button" class="pill" data-share="copy">リンクをコピー</button></li>
+<li><a class="pill pill--icon" href="${esc(tweetUrl())}" target="_blank" rel="noopener">${ICON.x}<span>${LABEL.post}</span></a></li>
+<li class="js-only"><button type="button" class="pill pill--icon" data-share="copy">${ICON.copy}${ICON.check}<span data-label>${LABEL.copy}</span></button></li>
+<li class="js-only" hidden><button type="button" class="pill pill--icon" data-share="native">${ICON.share}<span>${LABEL.native}</span></button></li>
 </ul>
-<p class="share__status" data-share-status role="status" aria-live="polite"></p>
+<p class="sr-only" data-share-status role="status" aria-live="polite"></p>
 </section>`;
 }
 
@@ -311,7 +327,7 @@ function fontText(html) {
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'");
   const chars = new Set([...text].filter((ch) => !/\s/.test(ch)));
-  for (const ch of "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz©()「」。、・!?") chars.add(ch);
+  for (const ch of "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz©()「」。、・!?コピーしました！できませんでした") chars.add(ch);
   return [...chars].join("");
 }
 const fontHref = `https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap&text=${encodeURIComponent(

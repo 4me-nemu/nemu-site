@@ -40,7 +40,7 @@ const SITE = {
   // ・取れなかったときは、そのカードに書いた内容のまま表示されます
   autoLatest: {
     enabled: true,
-    channelId: "UCyvqZUstCxI7gWvQP22Nnrg",          // ★YouTubeのチャンネルID(UC で始まる24文字)を書くと動きます
+    channelId: "UCyvqZUstCxI7gWvQP22Nnrg",   // YouTubeのチャンネルID(UC で始まる24文字)
     includeShorts: false,   // true にすると、ショート動画も対象になります
   },
 
@@ -67,7 +67,8 @@ const SITE = {
       height: 500,
     },
     headerAlt: "雨宮 眠夢のヘッダー画像",    // ヘッダー画像の説明文(読み上げ用)
-    social: [                                // 名前の下に出る小さなボタン。不要なら [] にします
+    introLabel: "自己紹介を見る",             // 名前の下の、自己紹介動画(YouTubeの player.video)へ飛ぶボタンの文字。不要なら "" にします
+    social: [                                // 名前の下に出るボタン。不要なら [] にします
       { label: "Xをフォロー", url: "https://twitter.com/_nemurunemunemu" },
     ],
   },
@@ -117,6 +118,7 @@ const SITE = {
   // ・上にあるものほど、ページの上に表示されます
   // ・size は "large"(大きい) / "normal"(ふつう) / "small"(小さい) から選びます
   // ・color は、最新・おすすめのカードの目印の色です
+  // ・button は、カードのボタンの文字です。書かなければ、ふつう・小さいカードは「開く」になります
   media: {
     title: "活動している場所",
     list: [
@@ -127,7 +129,7 @@ const SITE = {
         size: "large",
         description: "配信や楽曲を投稿しています。",
         url: "https://www.youtube.com/@nemurunemu_nemu",
-        button: "YouTubeを開く",
+        button: "チャンネルを見る",
         player: {
           video: "https://youtu.be/cwYObqEO0qA?si=X4C9-psbvqgXWS2W",   // 自己紹介動画のURLまたはID。空なら表示されません
           title: "自己紹介動画",
@@ -139,6 +141,7 @@ const SITE = {
         color: "#41C9B4",
         size: "normal",
         description: "小説を投稿しています。",
+        button: "記事を読む",
         url: "https://note.com/_nemurunemu",
       },
       {
@@ -147,6 +150,7 @@ const SITE = {
         color: "#9146FF",
         size: "small",
         description: "サブの配信先です。",
+        button: "配信を見に行く",
         url: "https://www.twitch.tv/nemurunemu_",
       },
       {
@@ -155,6 +159,7 @@ const SITE = {
         color: "#1D9BF0",
         size: "small",
         description: "活動の宣伝と、配信開始のお知らせを投稿しています。",
+        button: "フォローする",
         url: "https://twitter.com/_nemurunemunemu",
       },
 
@@ -165,6 +170,7 @@ const SITE = {
       //   color: "#FC4D50",
       //   size: "normal",
       //   description: "モデリングしたものを販売しています。",
+      //   button: "ショップを見る",
       //   url: "https://booth.pm/",
       // },
     ],
@@ -174,7 +180,7 @@ const SITE = {
   share: {
     enabled: true,                              // false にするとシェアの欄が出ません
     title: "このページをシェア",
-    text: "雨宮 眠夢(ねむ)の活動まとめ",         // 「Twitterでポスト」で、投稿に入る文章
+    text: "雨宮 眠夢（ねむ）の活動まとめページ。配信・小説・モデリング・作曲などをまとめています。",   // 「Xでポスト」で、投稿に入る文章(このあとにページのURLが付きます)
   },
 
   /* ---------- ページ下部 ---------- */
